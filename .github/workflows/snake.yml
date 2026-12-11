@@ -1,0 +1,38 @@
+name: Cobrinha do Gandalf
+
+on:
+  schedule:
+    - cron: "0 3 * * *" # todo dia às 00h (horário de Brasília)
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  snake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Gera a cobrinha a partir das contribuições
+        uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            dist/snake-light.svg?color_snake=#7c3aed
+            dist/snake-dark.svg?palette=github-dark&color_snake=#bb9af7&color_dots=#161b22,#1f2a4d,#2f4a8a,#5a7fd6,#9ab8ff
+
+      - name: Coloca o chapéu do Gandalf
+        run: python .github/scripts/gandalf_hat.py dist/snake-light.svg dist/snake-dark.svg
+
+      - name: Publica na branch output
+        uses: crazy-max/ghaction-github-pages@v4
+        with:
+          target_branch: output
+          build_dir: dist
+          commit_message: "Atualiza a cobrinha"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
