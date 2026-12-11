@@ -56,13 +56,6 @@
 
 > 🚧 Projetos em construção — acompanhe a evolução nos repositórios.
 
-## Estatísticas
-
-<p align="center">
-  <img height="165" src="https://github-readme-stats.vercel.app/api?username=pedrorodriguez-art&show_icons=true&hide_border=true&count_private=true" alt="GitHub stats">
-  <img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=pedrorodriguez-art&layout=compact&hide_border=true" alt="Linguagens mais usadas">
-</p>
-
 ---
 
 <p align="center"><i>"Sem dados, você é apenas mais uma pessoa com uma opinião." — W. Edwards Deming</i></p>
